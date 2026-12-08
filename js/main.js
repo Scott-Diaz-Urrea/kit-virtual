@@ -33,10 +33,13 @@ function home() {
   const [c1, c2, c3] = K.boxColors;
   app.innerHTML = `
   <div class="home">
-    <div class="box">
+    <aside class="kit-list">
+      <h2>Kits</h2>
       <div class="kit-tabs" role="tablist" aria-label="Kits" aria-orientation="vertical">
         ${groupedKits().map(([g, ks]) => `<div class="kg">${esc(g)}</div>` + ks.map(k => `<button class="kt${k.id === K.id ? ' on' : ''}" data-kit="${k.id}" role="tab" aria-selected="${k.id === K.id}"><span>${k.KIT.code}</span> <b>${esc(k.KIT.name)}</b>${k.pose && k.pose.animate ? ' <i title="Se mueve sola">✨</i>' : ''}${k.private ? ' 🔒' : ''}</button>`).join('')).join('')}
       </div>
+    </aside>
+    <div class="box">
       <div class="box-art" style="--c1:${c1};--c2:${c2};--c3:${c3}">
         <canvas id="pv"></canvas>
         <div class="box-top"><span class="grade">KIT VIRTUAL</span><span class="scale">${KIT.scale}</span></div>

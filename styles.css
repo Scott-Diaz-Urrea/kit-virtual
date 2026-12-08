@@ -18,8 +18,21 @@ button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulat
 .btn:active { transform: translateY(1px); }
 
 /* ---------- portada ---------- */
-.home { max-width: 980px; margin: 0 auto; padding: max(14px, env(safe-area-inset-top)) 16px 30px; display: grid; gap: 18px; }
-@media (min-width: 860px) { .home { grid-template-columns: 1.25fr 1fr; align-items: center; min-height: 100vh; } .home .note { grid-column: 1 / -1; } }
+/* Portada: caja del kit a la izquierda, listado de kits a la derecha (mismo alto) y
+   las acciones en una fila debajo. En celular: caja, listado y acciones en dos columnas. */
+.home { max-width: 1080px; margin: 0 auto; padding: max(14px, env(safe-area-inset-top)) 16px 30px; display: grid; gap: 16px;
+  grid-template-areas: "box" "list" "actions" "note"; }
+.home .box { grid-area: box; }
+.home .kit-list { grid-area: list; }
+.home .home-actions { grid-area: actions; }
+.home .note { grid-area: note; }
+.kit-list { min-width: 0; display: flex; flex-direction: column; background: #ffffff05; border: 2px solid var(--line); border-radius: 16px; padding: 10px; }
+.kit-list h2 { margin: 2px 4px 8px; font-size: 15px; font-weight: 800; }
+@media (min-width: 860px) {
+  .home { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); grid-template-areas: "box list" "actions actions" "note note"; align-items: stretch; }
+  .kit-list { position: relative; }
+  .kit-list .kit-tabs { position: absolute; inset: 44px 10px 10px; max-height: none; margin: 0; }
+}
 .box-art { position: relative; aspect-ratio: 4 / 3; border-radius: 16px; overflow: hidden; border: 2px solid #000;
   background: radial-gradient(circle at 70% 35%, var(--c1, #4a1222) 0, #110c16 50%, #08080b 100%);
   box-shadow: 0 18px 40px #0009, inset 0 0 0 4px #ffffff10; }
@@ -50,7 +63,10 @@ button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulat
 .var i { width: 14px; height: 14px; border-radius: 50%; border: 1px solid #0006; display: inline-block; }
 .var i:last-of-type { margin-right: 6px; }
 .var.on { border-color: var(--accent); background: #2a1520; }
-.home-actions { display: grid; gap: 10px; }
+.home-actions { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+.home-actions .import-msg:empty { display: none; }
+.home-actions .import-msg { grid-column: 1 / -1; }
+@media (max-width: 520px) { .home-actions { grid-template-columns: 1fr 1fr; } .home-actions .btn.big { padding: 12px; font-size: 15px; } }
 .import-msg { margin: 0; color: var(--soft); font-size: 14px; min-height: 0; }
 .import-msg:empty { display: none; }
 .note { color: var(--soft); font-size: 13px; text-align: center; margin: 0; }
