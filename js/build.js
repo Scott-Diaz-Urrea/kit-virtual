@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import {
-  buildPart, buildSkeleton, buildDecal, applyPose, groundModel, displayBase, BASE_TOP,
+  buildPart, buildSkeleton, buildDecal, applyPose, animateKit, groundModel, displayBase, BASE_TOP,
   POSE_CONTROLS, PRESETS, runnerColor, materialFor, decalTexture,
 } from './model.js';
 import { db, save, sfx, createStage, textTexture, cuttingMat, esc } from './core.js';
@@ -554,6 +554,7 @@ export function mountBuild(root, { kit, onExit, onDone }) {
 
   stage.frame.push((dt, t) => {
     for (const f of fx.slice()) f(dt, t);
+    if (kit.pose && kit.pose.animate && curStep() === poseStep) animateKit(J, kit, prog.pose, t); // figuras que se mueven solas
     const now = performance.now();
     hlMat.emissiveIntensity = 0.5 + 0.5 * Math.sin(t * 9);
     for (const g of Object.values(gates)) {

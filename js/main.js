@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { KITS, kitById, loadPrivateKits, loadImported, addKit, removeKit } from './kits.js';
-import { assembleFull, displayBase, groundModel, BASE_TOP, PRESETS } from './model.js';
+import { assembleFull, displayBase, groundModel, animateKit, BASE_TOP, PRESETS } from './model.js';
 import { db, save, newProgress, createStage, textTexture, esc, sfx } from './core.js';
 import { mountBuild } from './build.js';
 
@@ -34,8 +34,8 @@ function home() {
   app.innerHTML = `
   <div class="home">
     <div class="box">
-      <div class="kit-tabs" role="tablist" aria-label="Kits">
-        ${KITS.map(k => `<button class="kt${k.id === K.id ? ' on' : ''}" data-kit="${k.id}" role="tab" aria-selected="${k.id === K.id}">${k.KIT.code} <b>${esc(k.KIT.name)}</b>${k.private ? ' 🔒' : ''}</button>`).join('')}
+      <div class="kit-tabs" role="tablist" aria-label="Kits" aria-orientation="vertical">
+        ${groupedKits().map(([g, ks]) => `<div class="kg">${esc(g)}</div>` + ks.map(k => `<button class="kt${k.id === K.id ? ' on' : ''}" data-kit="${k.id}" role="tab" aria-selected="${k.id === K.id}"><span>${k.KIT.code}</span> <b>${esc(k.KIT.name)}</b>${k.pose && k.pose.animate ? ' <i title="Se mueve sola">✨</i>' : ''}${k.private ? ' 🔒' : ''}</button>`).join('')).join('')}
       </div>
       <div class="box-art" style="--c1:${c1};--c2:${c2};--c3:${c3}">
         <canvas id="pv"></canvas>
@@ -64,16 +64,21 @@ function home() {
   const stage = createStage(app.querySelector('#pv'), { bg: 0x0f1015 });
   stage.scene.background = null;
   stage.renderer.setClearColor(0x000000, 0);
-  let fig = null;
+  let fig = null, figJ = null;
+  const presets = K.pose ? K.pose.presets : PRESETS;
+  const pvPose = presets[K.pose ? K.pose.preview : 'Ataque'] || {};
   function show(v) {
     if (fig) stage.scene.remove(fig);
-    const presets = K.pose ? K.pose.presets : PRESETS;
-    const a = assembleFull(K, v, { pose: presets[K.pose ? K.pose.preview : 'Ataque'] || {}, decals: DECALS.map(d => d.id) });
+    const a = assembleFull(K, v, { pose: pvPose, decals: DECALS.map(d => d.id) });
     groundModel(a.root, a.J, 0, K.feet);
-    fig = a.root;
+    fig = a.root; figJ = a.J;
     stage.scene.add(fig);
   }
   show(pv);
+  stage.frame.push((dt, t) => { if (figJ) animateKit(figJ, K, pvPose, t); });
+  // la lista queda con el kit elegido a la vista
+  const onTab = app.querySelector('.kt.on'), list = app.querySelector('.kit-tabs');
+  if (onTab && list) list.scrollTop = onTab.offsetTop - list.offsetTop - list.clientHeight / 2 + onTab.offsetHeight / 2;
   const vd = K.view.dist * 1.36, vt = K.view.target;
   const vdir = new THREE.Vector3(...(K.view.dir || [0.42, 0.13, 1])).normalize().multiplyScalar(vd);
   stage.camera.position.set(vt[0] + vdir.x, vt[1] + vdir.y, vt[2] + vdir.z);
@@ -135,6 +140,13 @@ function home() {
   cleanup = () => { app.onclick = null; stage.dispose(); };
 }
 
+// Kits agrupados para el listado vertical (en el orden de KITS).
+function groupedKits() {
+  const out = new Map();
+  for (const k of KITS) { const g = k.private ? 'Mis kits' : k.imported ? 'Importados' : (k.group || 'Otros'); if (!out.has(g)) out.set(g, []); out.get(g).push(k); }
+  return [...out];
+}
+
 // ---------- vitrina ----------
 function shelf() {
   const builds = db.builds;
@@ -191,7 +203,8 @@ function shelf() {
   spot.position.set(0, 0.6 + rows * H + 2, 4);
   scene.add(spot);
 
-  const slots = [];
+  const slots = [], movers = [];
+  stage.frame.push((dt, t) => { for (const m of movers) animateKit(m.J, m.k, m.pose, t + m.off); });
   builds.forEach((b, i) => {
     const r = Math.floor(i / cols), c = i % cols;
     const slot = new THREE.Group();
@@ -206,6 +219,7 @@ function shelf() {
     a.root.position.y *= s * k.shelfScale;
     a.root.rotation.y = -0.25 + c * 0.25 + (k.view.dir ? -0.9 : 0); // cuadrúpedos: de tres cuartos
     slot.add(a.root);
+    if (k.pose && k.pose.animate) movers.push({ J: a.J, k, pose: b.pose || {}, off: i * 1.7 });
     const plate = new THREE.Mesh(new THREE.PlaneGeometry(1.6, 0.4), new THREE.MeshBasicMaterial({ map: textTexture(`${k.KIT.code} ${k.KIT.name}`, { size: 34, w: 320, h: 80 }), transparent: true }));
     plate.position.set(0, 0.12, 1.1);
     plate.rotation.x = -0.5;

@@ -191,6 +191,15 @@ export const PRESETS = {
   Guardia: { armFwdL: 1.2, elbowL: 1.9, armFwdR: 0.9, elbowR: 2.1, armUpR: 0.2, legFwdL: 0.45, kneeL: 0.5, kneeR: 0.35, legFwdR: -0.25, waistY: 0.25, headX: -0.1, wings: 0.2 },
 };
 
+// Figuras que se mueven solas (manta raya, tortuga…): el kit define pose.animate(J, t, p),
+// que corre cada cuadro encima de la pose elegida. Devuelve false si el kit no se mueve.
+export function animateKit(J, kit, p, t) {
+  if (!kit || !kit.pose || !kit.pose.animate) return false;
+  kit.pose.apply(J, p || {});
+  kit.pose.animate(J, t, p || {});
+  return true;
+}
+
 export function applyPose(J, p = {}, kit = null) {
   if (kit && kit.pose && kit.pose.apply) { kit.pose.apply(J, p); return; }
   if (!J.head) return;

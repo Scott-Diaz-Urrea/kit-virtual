@@ -71,7 +71,7 @@ function petal(len, w, fold, curl, k) {
     p.setZ(i, p.getZ(i) + fold * Math.abs(x) / w * 0.06 - curl * y * y * len * 0.22 + 0.012 * Math.sin(y * 9 + k));
   }
   g.computeVertexNormals();
-  return shade(g, (x, y) => 0.7 + 0.42 * smoothstep(0, len * 0.8, y) + 0.05 * (rnd(k) - 0.5));
+  return shade(g, (x, y) => 0.82 + 0.26 * smoothstep(0, len * 0.7, y) + 0.04 * (rnd(k) - 0.5));
 }
 function petalRing(n, r0, len, w, cup, { offset = 0, z = 0, fold = 1, curl = 0.25, seed = 1, jit = 0.12 } = {}) {
   const gs = [];
@@ -381,13 +381,13 @@ export const GIRASOL = defineKit({
     part({ id: 'D10', runner: 'D', name: 'Brácteas exteriores', joint: 'head', req: 'D9', gates: 2, build(a) { a(bracts(16, 0.5, 0.48, 0.95, -0.16, 1)); } });
     part({ id: 'D11', runner: 'D', name: 'Brácteas interiores', joint: 'head', req: 'D10', gates: 2, build(a) { a(bracts(14, 0.46, 0.36, 0.7, -0.1, 2)); } });
     part({ id: 'F1', runner: 'F', name: 'Pétalos exteriores', joint: 'head', req: 'D11', gates: 3, build(a) {
-      a(petalRing(22, 0.56, 1.02, 0.15, 0.24, { z: -0.08, seed: 1, curl: 0.35 }));
+      a(petalRing(24, 0.44, 0.95, 0.2, 0.26, { z: -0.08, seed: 1, curl: 0.22, jit: 0.05 }));
     } });
     part({ id: 'G1', runner: 'G', name: 'Pétalos medios', joint: 'head', req: 'F1', gates: 3, build(a) {
-      a(petalRing(21, 0.55, 0.85, 0.14, 0.36, { offset: PI / 21, z: -0.04, seed: 2, curl: 0.25 }));
+      a(petalRing(22, 0.44, 0.8, 0.18, 0.36, { offset: PI / 22, z: -0.04, seed: 2, curl: 0.16, jit: 0.05 }));
     } });
     part({ id: 'F2', runner: 'F', name: 'Pétalos interiores', joint: 'head', req: 'G1', gates: 2, build(a) {
-      a(petalRing(18, 0.52, 0.6, 0.12, 0.6, { offset: PI / 9, z: 0, seed: 3, curl: 0.1 }));
+      a(petalRing(20, 0.42, 0.55, 0.15, 0.55, { offset: PI / 10, z: -0.01, seed: 3, curl: 0.08, jit: 0.05 }));
     } });
     part({ id: 'H1', runner: 'H', name: 'Disco central', joint: 'head', req: 'F2', gates: 2, build(a) {
       a(shade(egg(0.62, 1, 1, 0.3, 40), (x, y) => { const r = Math.hypot(x, y) / 0.62; return [0.6 + 0.5 * r, 0.75 + 0.35 * r, 0.5 + 0.4 * r]; }), [0, 0, 0.02]);

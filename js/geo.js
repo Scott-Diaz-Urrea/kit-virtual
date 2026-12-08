@@ -152,6 +152,7 @@ export function defineKit(cfg) {
     feet: cfg.feet || ['anL', 'anR'], // articulaciones que tocan el suelo
     view: cfg.view || { target: [0, 5.6, 0], dist: 14 },
     shelfScale: cfg.shelfScale || 1,
-    line: cfg.line || null,           // línea evolutiva {id, name, stage, stageName}
+    line: cfg.line || null,
+    group: cfg.group || 'Otros',      // grupo del listado de kits (Flores, Árboles, Animales…)           // línea evolutiva {id, name, stage, stageName}
   };
 }

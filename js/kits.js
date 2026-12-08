@@ -7,8 +7,17 @@ import { REPTIFLAMA, LOBOESCARCHA } from './gotas.js';
 import { REPTIFLAMA2, LOBOESCARCHA2 } from './bebe2.js';
 import { GIRASOL } from './girasol.js';
 import { AUTO } from './auto.js';
+import { TULIPANES, RAMO, JARDINERA } from './flores.js';
+import { BONSAI } from './arbol.js';
+import { MANTA, TORTUGA } from './marinos.js';
 
-export const KITS = [GIRASOL, AUTO, REPTIFLAMA, LOBOESCARCHA, REPTIFLAMA2, LOBOESCARCHA2, CHISPIN, FUNDRAK, NOCTARA, VESPERA];
+export const KITS = [
+  GIRASOL, TULIPANES, RAMO, JARDINERA, BONSAI, MANTA, TORTUGA, AUTO,
+  REPTIFLAMA, LOBOESCARCHA, REPTIFLAMA2, LOBOESCARCHA2, CHISPIN, FUNDRAK, NOCTARA, VESPERA,
+];
+// Grupo del listado vertical para los kits que no lo declaran.
+const GROUPS = { girasol: 'Flores', auto: 'Autos', reptiflama: 'Criaturas', loboescarcha: 'Criaturas', reptiflama2: 'Criaturas', loboescarcha2: 'Criaturas', chispin: 'Criaturas', fundrak: 'Criaturas', noctara: 'Robots', vespera: 'Robots' };
+for (const k of KITS) if (GROUPS[k.id] && (!k.group || k.group === 'Otros')) k.group = GROUPS[k.id];
 
 export async function loadPrivateKits() {
   try {

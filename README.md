@@ -9,6 +9,12 @@ Arma model kits en 3D, como uno real, sin necesitar espacio en casa: corta cada 
 | Código | Kit | Piezas |
 |---|---|---|
 | FL-01 | Girasol en maceta | 33 |
+| FL-02 | Tulipanes en florero | 25 |
+| FL-03 | Ramo de rosas | 17 |
+| FL-04 | Jardinera de margaritas | 24 |
+| AR-01 | Bonsái de cerezo | 16 |
+| AN-01 | Manta raya (se mueve sola) | 22 |
+| AN-02 | Tortuga marina (se mueve sola) | 19 |
 | AU-01 | Cupé clásico (puertas que abren, interior) | 52 |
 | BI-01 / BI-02 | Reptiflama y Loboescarcha (Bebé I) | 11 / 13 |
 | BII-01 / BII-02 | Reptiflama y Loboescarcha (Bebé II) | 25 / 24 |
